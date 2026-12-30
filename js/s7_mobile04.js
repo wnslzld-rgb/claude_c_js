@@ -1,0 +1,2 @@
+// CSS 선택자로만 DOM 요소를 선택합니다.
+const app = document.querySelector(".app");
