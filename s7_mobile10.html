@@ -19,6 +19,9 @@
         <symbol id="icon-arrow" viewBox="0 0 16 16">
             <path d="M6 3l5 5-5 5"></path>
         </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+        </symbol>
         <symbol id="icon-heart" viewBox="0 0 24 24">
             <path d="M12 20.3C5.5 16 3 12.7 3 9.2 3 6.5 5.1 4.5 7.6 4.5c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.5 21 6.5 21 9.2c0 3.5-2.5 6.8-9 11.1z"></path>
         </symbol>
@@ -34,31 +37,28 @@
                 성탄상회
             </a>
             <nav class="header-nav" aria-label="바로가기">
-                <a class="icon-button search-link" href="#shop" aria-label="검색">
+                <button class="icon-button sheet-open" type="button" data-target=".search-sheet" aria-label="검색">
                     <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-                </a>
+                </button>
                 <a class="icon-button login-link" href="#login" aria-label="로그인">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="8" r="4.2"></circle>
                         <path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"></path>
                     </svg>
                 </a>
-                <button class="icon-button menu-button" type="button" aria-label="전체 메뉴" aria-expanded="false">
+                <button class="icon-button cart-button sheet-open" type="button" data-target=".cart-sheet" aria-label="장바구니">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path class="menu-open" d="M3 6h18M3 12h18M3 18h18"></path>
-                        <path class="menu-close" d="M5 5l14 14M19 5L5 19"></path>
+                        <path d="M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2"></path>
+                    </svg>
+                    <span class="cart-badge" hidden>0</span>
+                </button>
+                <button class="icon-button menu-button sheet-open" type="button" data-target=".menu-sheet" aria-label="전체 메뉴">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h18M3 12h18M3 18h18"></path>
                     </svg>
                 </button>
             </nav>
         </header>
-
-        <nav class="menu" aria-label="전체 메뉴" hidden>
-            <a class="menu-link only-shop" href="#home">홈<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-            <a class="menu-link" href="#shop">크리스마스용품<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-            <a class="menu-link only-home" href="#shop">묶음 세트<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-            <a class="menu-link" href="#login">주문 조회<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-            <a class="menu-link" href="#login">로그인<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-        </nav>
 
         <!-- ===== 1. 메인 화면 ===== -->
         <main class="screen" data-screen-name="home">
@@ -81,11 +81,35 @@
                         <circle cx="246" cy="282" r=".8"></circle>
                     </g>
                 </svg>
-                <img class="hero-img" src="assets/s7_mobile02/hero.webp" alt="눈 쌓인 마을 한가운데 전구를 두른 크리스마스트리와 선물 상자">
-                <div class="hero-copy">
-                    <p class="hero-kicker">트리부터 선물 포장까지 한 곳에서</p>
-                    <h1 class="hero-title"><span class="hero-line1">올해 트리는</span><br><span class="hero-line2">같이 꾸며요</span></h1>
-                    <p class="hero-sub">전나무 트리와 오너먼트를 모았어요.</p>
+                <div class="hero-track">
+                    <div class="hero-slide ">
+                        <img class="hero-img" src="assets/s7_mobile02/hero.webp" alt="눈 쌓인 마을 한가운데 전구를 두른 크리스마스트리와 선물 상자">
+                        <div class="hero-copy">
+                            <p class="hero-kicker">트리부터 선물 포장까지 한 곳에서</p>
+                            <h1 class="hero-title">올해 트리는<br><span class="hero-line2">같이 꾸며요</span></h1>
+                            <p class="hero-sub">전나무 트리와 오너먼트를 모았어요.</p>
+                        </div>
+                    </div>
+                    <div class="hero-slide is-light">
+                        <img class="hero-item" src="assets/s7_mobile02/lights.webp" alt="따뜻한 색으로 켜진 전구 줄">
+                        <div class="hero-copy">
+                            <p class="hero-kicker">전구만 바꿔도 달라지는 거실</p>
+                            <h2 class="hero-title">불을 끄면<br><span class="hero-line2">더 예쁜 밤</span></h2>
+                            <p class="hero-sub">따뜻한 전구색 조명을 모았어요.</p>
+                        </div>
+                    </div>
+                    <div class="hero-slide is-gift">
+                        <img class="hero-item" src="assets/s7_mobile02/gift.webp" alt="리본을 묶은 선물 상자 세 개">
+                        <div class="hero-copy">
+                            <p class="hero-kicker">상자와 리본까지 준비했어요</p>
+                            <h2 class="hero-title">트리 밑이<br><span class="hero-line2">꽉 차는 날</span></h2>
+                            <p class="hero-sub">포장까지 마친 선물을 보내세요.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-control">
+                    <button class="hero-button hero-toggle" type="button"></button>
+                    <button class="hero-button hero-next" type="button" aria-label="다음 배너 보기"><span class="hero-current">1</span> / 3 +</button>
                 </div>
                 <a class="hero-link" href="#shop">크리스마스용품 보러 가기</a>
             </section>
@@ -216,21 +240,51 @@
             </section>
 
             <section class="notices">
-                <h2 class="section-title">주문 전에 확인하세요</h2>
-                <div class="deadline">
-                    <strong class="deadline-title">이브 도착 주문 마감</strong>
-                    <span class="deadline-text">12월 20일 오후 2시까지 결제한 주문</span>
+                <div class="notices-head">
+                    <h2 class="section-title">주문 전에 확인하세요</h2>
+                    <div class="dots">
+                        <button class="dot" type="button" aria-label="1번째 안내" aria-current="true"></button>
+                        <button class="dot" type="button" aria-label="2번째 안내" aria-current="false"></button>
+                        <button class="dot" type="button" aria-label="3번째 안내" aria-current="false"></button>
+                    </div>
+                </div>
+                <div class="news-track scroll-x">
+                    <div class="deadline">
+                        <strong class="deadline-title">이브 도착 주문 마감</strong>
+                        <span class="deadline-text">12월 20일 오후 2시까지 결제한 주문</span>
+                    </div>
+                    <div class="deadline">
+                        <strong class="deadline-title">무료 배송</strong>
+                        <span class="deadline-text">50,000원 이상 주문하면 배송비가 없어요</span>
+                    </div>
+                    <div class="deadline">
+                        <strong class="deadline-title">선물 포장</strong>
+                        <span class="deadline-text">상품별로 신청할 수 있어요, 3,000원</span>
+                    </div>
+                </div>
+                <div class="notices-head notices-sub">
+                    <h3 class="notices-title">자주 찾는 안내</h3>
+                    <button class="icon-button notice-more" type="button" aria-label="안내 모두 펼치기" aria-expanded="false">+</button>
                 </div>
                 <div class="notice-list">
-                    <a class="notice" href="#shop">선물 포장 신청 방법<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-                    <a class="notice" href="#shop">대형 트리 배송 지역<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
-                    <a class="notice" href="#shop">전구 안전하게 쓰는 법<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                    <details class="notice">
+                        <summary class="notice-title">선물 포장 신청 방법<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></summary>
+                        <p class="notice-desc">‘선물 포장’ 표시가 있는 상품만 포장할 수 있어요. 상품별로 신청하며 비용은 3,000원입니다.</p>
+                    </details>
+                    <details class="notice">
+                        <summary class="notice-title">대형 트리 배송 지역<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></summary>
+                        <p class="notice-desc">대형 트리를 배송하는 지역: [지역 입력]</p>
+                    </details>
+                    <details class="notice">
+                        <summary class="notice-title">전구 안전하게 쓰는 법<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></summary>
+                        <p class="notice-desc">전선이 벗겨졌거나 깨진 전구는 쓰지 마세요. 외출하거나 잠들기 전에는 전원을 꺼 주세요.</p>
+                    </details>
                 </div>
-                <a class="coupon" href="#login">
+                <button class="coupon" type="button">
                     <strong class="coupon-title">첫 구매 3,000원 쿠폰</strong>
-                    <span class="coupon-text">회원가입하면 바로 드려요</span>
+                    <span class="coupon-text">눌러서 바로 받으세요</span>
                     <img class="coupon-img" src="assets/s7_mobile02/gift.webp" alt="">
-                </a>
+                </button>
             </section>
 
             <section class="guides">
@@ -243,6 +297,30 @@
                     <span class="guide-thumb guide-thumb-sky"><img class="guide-img" src="assets/s7_mobile02/wreath.webp" alt=""></span>
                     <span><strong class="guide-title">리스를 문에 자국 없이 걸기</strong><span class="guide-text">리스 · 2분</span></span>
                 </a>
+            </section>
+
+            <section class="story">
+                <span class="story-eyebrow">OUR CHRISTMAS</span>
+                <div class="story-panel" role="tabpanel">
+                    <p class="story-lead">매년 꺼내 쓰는 장식, 오래 남는 순간</p>
+                    <h2 class="story-title">해마다 다시<br><span class="story-accent">꺼내고 싶은 것</span></h2>
+                    <p class="story-desc">성탄상회는 한 번 쓰고 버리는 장식보다<br>오래 함께할 용품을 고릅니다.</p>
+                </div>
+                <div class="story-panel" role="tabpanel" hidden>
+                    <p class="story-lead">유행보다 오래, 화려함보다 편안하게</p>
+                    <h2 class="story-title">잘 고르면<br><span class="story-accent">오래 좋아요</span></h2>
+                    <p class="story-desc">소재와 마감, 보관하기 쉬운 크기를 살펴<br>내년에도 어울릴 용품인지 생각합니다.</p>
+                </div>
+                <div class="story-panel" role="tabpanel" hidden>
+                    <p class="story-lead">잘 넣어 두면 내년이 더 반가워요</p>
+                    <h2 class="story-title">고이 담아<br><span class="story-accent">다시 반짝이게</span></h2>
+                    <p class="story-desc">오너먼트는 하나씩 감싸 상자에 담고<br>전구는 느슨하게 감아 건조한 곳에 두세요.</p>
+                </div>
+                <div class="story-tabs" role="tablist" aria-label="브랜드 스토리">
+                    <button class="story-tab" type="button" role="tab" aria-selected="true"><span class="story-num">01</span>브랜드 스토리</button>
+                    <button class="story-tab" type="button" role="tab" aria-selected="false"><span class="story-num">02</span>고르는 기준</button>
+                    <button class="story-tab" type="button" role="tab" aria-selected="false"><span class="story-num">03</span>보관 방법</button>
+                </div>
             </section>
 
             <section class="support">
@@ -382,15 +460,54 @@
                     </form>
                 </div>
 
-                <a class="coupon coupon-dark" href="#login">
+                <button class="coupon coupon-dark" type="button">
                     <strong class="coupon-title">첫 구매 3,000원 쿠폰</strong>
-                    <span class="coupon-text">회원가입하면 바로 드려요</span>
+                    <span class="coupon-text">눌러서 바로 받으세요</span>
                     <img class="coupon-img" src="assets/s7_mobile02/gift.webp" alt="">
-                </a>
+                </button>
             </section>
 
             <footer class="login-footer">로그인이 안 되면 <a class="login-tel" href="tel:025550142">02-555-0142</a>로 전화 주세요.<br>평일 10:00~18:00</footer>
         </main>
+
+        <!-- ===== 아래에서 올라오는 창 ===== -->
+        <dialog class="sheet search-sheet" aria-label="검색">
+            <div class="sheet-head">
+                <h2 class="sheet-title">검색</h2>
+                <button class="icon-button sheet-close" type="button" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+            </div>
+            <input class="form-input sheet-search" type="search" aria-label="검색어" placeholder="상품이나 분류를 입력하세요">
+            <p class="sheet-message search-message" role="status"></p>
+            <div class="sheet-list search-list"></div>
+        </dialog>
+
+        <dialog class="sheet cart-sheet" aria-label="장바구니">
+            <div class="sheet-head">
+                <h2 class="sheet-title">장바구니</h2>
+                <button class="icon-button sheet-close" type="button" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+            </div>
+            <!-- 담은 상품은 js에서 만들어 넣습니다 -->
+            <div class="sheet-list cart-list"></div>
+            <p class="sheet-message cart-empty" hidden>장바구니가 비어 있어요.</p>
+            <p class="cart-total">합계 <b class="cart-total-sum">0원</b></p>
+        </dialog>
+
+        <dialog class="sheet menu-sheet" aria-label="전체 메뉴">
+            <div class="sheet-head">
+                <h2 class="sheet-title">전체 메뉴</h2>
+                <button class="icon-button sheet-close" type="button" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+            </div>
+            <nav class="sheet-list" aria-label="전체 메뉴">
+                <a class="menu-link only-shop" href="#home">홈<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                <a class="menu-link" href="#shop">크리스마스용품<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                <a class="menu-link only-home" href="#shop">묶음 세트<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                <a class="menu-link" href="#login">주문 조회<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                <a class="menu-link" href="#login">로그인<svg class="icon-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            </nav>
+        </dialog>
+
+        <!-- 안내 메시지 -->
+        <p class="toast" role="status"></p>
     </div>
 </body>
 <script src="js/s7_mobile10.js"></script>
