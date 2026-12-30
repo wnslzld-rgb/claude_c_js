@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노엘 편집샵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/s5_event03.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="#top">NOEL EDIT</a>
+        <nav class="nav">
+            <a class="nav-link" href="#houses">불 켜는 골목</a>
+            <a class="nav-link" href="#gifts">선물</a>
+            <a class="nav-link" href="#story">편집 노트</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. 스크롤하면 마을의 불이 하나씩 켜지는 히어로 -->
+        <section class="hero" id="top">
+            <div class="hero-stage">
+                <video class="hero-video" src="assets/s5_event03/christmas_village.mp4" muted playsinline preload="auto"></video>
+                <div class="hero-copy hero-copy-first">
+                    <p class="hero-kicker">NOEL EDIT · WINTER 2026</p>
+                    <h1 class="hero-title">밤이 깊을수록<br>마을은 환해집니다</h1>
+                    <p class="hero-text">스크롤을 내리면 창마다 불이 켜지고, 썰매가 달을 건넙니다.</p>
+                </div>
+                <div class="hero-copy hero-copy-second">
+                    <p class="hero-title">오늘 밤의 선물을<br>편집했습니다</p>
+                    <p class="hero-text">따뜻한 불빛 아래에서 고르는 크리스마스 한 상자.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 가로 스크롤: 집이 화면에 들어오면 불이 켜집니다 -->
+        <section class="houses" id="houses">
+            <div class="houses-stage">
+                <span class="houses-moon"></span>
+                <span class="houses-hills"></span>
+                <div class="houses-track">
+                    <div class="houses-intro">
+                        <h2 class="section-title">어느 집에<br>불을 켤까요?</h2>
+                        <p class="houses-text">스크롤해서 골목을 걸어 보세요. 불이 켜진 창 안에 선물이 있습니다.</p>
+                    </div>
+                    <ul class="house-list">
+                        <li class="house house-green">
+                            <a class="house-link" href="#gift-tree">
+                                <span class="house-roof"></span>
+                                <span class="house-wall">
+                                    <span class="house-window"><img class="house-img" src="assets/s5_event03/tree.jpg" width="900" height="900" alt=""></span>
+                                    <span class="house-door"></span>
+                                </span>
+                                <span class="house-label">
+                                    <span class="house-name">트리 장식</span>
+                                    <span class="house-text">거실 한쪽을 숲으로 바꾸는 집</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="house house-red">
+                            <a class="house-link" href="#gift-bird">
+                                <span class="house-roof"></span>
+                                <span class="house-wall">
+                                    <span class="house-window"><img class="house-img" src="assets/s5_event03/bird.jpg" width="1280" height="720" alt=""></span>
+                                    <span class="house-door"></span>
+                                </span>
+                                <span class="house-label">
+                                    <span class="house-name">유리 오너먼트</span>
+                                    <span class="house-text">가지마다 유리새가 앉은 집</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="house house-blue">
+                            <a class="house-link" href="#gift-sleigh">
+                                <span class="house-roof"></span>
+                                <span class="house-wall">
+                                    <span class="house-window"><img class="house-img" src="assets/s5_event03/sleigh.jpg" width="736" height="1308" alt=""></span>
+                                    <span class="house-door"></span>
+                                </span>
+                                <span class="house-label">
+                                    <span class="house-name">무드 조명</span>
+                                    <span class="house-text">창가에 달을 걸어 둔 집</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="house house-green">
+                            <a class="house-link" href="#gift-party">
+                                <span class="house-roof"></span>
+                                <span class="house-wall">
+                                    <span class="house-window"><img class="house-img" src="assets/s5_event03/market03.jpg" width="1280" height="720" alt=""></span>
+                                    <span class="house-door"></span>
+                                </span>
+                                <span class="house-label">
+                                    <span class="house-name">파티 테이블</span>
+                                    <span class="house-text">늦게까지 손님이 드나드는 집</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 추천 선물 -->
+        <section class="gifts" id="gifts">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">GIFT PICK</p>
+                    <h2 class="section-title">이번 주 추천 선물</h2>
+                </div>
+                <p class="section-text">편집팀이 직접 골랐습니다. 가격과 상품명은 예시입니다.</p>
+            </div>
+            <ul class="product-list">
+                <li class="product" id="gift-bird">
+                    <article class="product-card">
+                        <div class="product-thumb">
+                            <span class="product-tag">NEW</span>
+                            <img class="product-img" src="assets/s5_event03/bird.jpg" width="1280" height="720" loading="lazy" alt="트리 불빛 앞에 매달린 금빛 유리새 오너먼트">
+                        </div>
+                        <p class="product-brand">NOEL STUDIO</p>
+                        <h3 class="product-name">골드 유리새 오너먼트</h3>
+                        <p class="product-price">28,000원</p>
+                    </article>
+                </li>
+                <li class="product" id="gift-tree">
+                    <article class="product-card">
+                        <div class="product-thumb">
+                            <img class="product-img" src="assets/s5_event03/tree.jpg" width="900" height="900" loading="lazy" alt="눈밭에 서 있는 크리스마스트리">
+                        </div>
+                        <p class="product-brand">NOEL HOME</p>
+                        <h3 class="product-name">눈밭 트리 스탠드 세트</h3>
+                        <p class="product-price">64,000원</p>
+                    </article>
+                </li>
+                <li class="product" id="gift-sleigh">
+                    <article class="product-card">
+                        <div class="product-thumb">
+                            <span class="product-tag">BEST</span>
+                            <img class="product-img" src="assets/s5_event03/sleigh.jpg" width="736" height="1308" loading="lazy" alt="보름달 앞을 지나는 썰매">
+                        </div>
+                        <p class="product-brand">NOEL LIGHT</p>
+                        <h3 class="product-name">달빛 썰매 무드등</h3>
+                        <p class="product-price">39,000원</p>
+                    </article>
+                </li>
+                <li class="product" id="gift-party">
+                    <article class="product-card">
+                        <div class="product-thumb">
+                            <img class="product-img" src="assets/s5_event03/market03.jpg" width="1280" height="720" loading="lazy" alt="붉은 조명이 켜진 상점 앞 거리">
+                        </div>
+                        <p class="product-brand">NOEL PARTY</p>
+                        <h3 class="product-name">붉은 상점 파티 키트</h3>
+                        <p class="product-price">52,000원</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. 편집 노트: 벤토 갤러리의 가운데 사진이 화면 전체로 커집니다 -->
+        <section class="story" id="story">
+            <div class="bento-stage">
+                <div class="bento-gallery">
+                    <div class="bento-col">
+                        <img class="bento-item bento-tall" src="assets/s5_event03/sleigh.jpg" width="736" height="1308" alt="보름달 앞을 지나는 썰매">
+                        <img class="bento-item" src="assets/s5_event03/bento_sleigh.jpg" width="960" height="540" alt="불 켜진 마을 위를 나는 썰매 그림">
+                        <img class="bento-item" src="assets/s5_event03/market03.jpg" width="1280" height="720" alt="붉은 조명이 켜진 상점 앞 거리">
+                    </div>
+                    <div class="bento-col">
+                        <img class="bento-item" src="assets/s5_event03/bento_bird_front.jpg" width="960" height="540" alt="정면에서 본 금빛 유리새">
+                        <img class="bento-item bento-tall" src="assets/s5_event03/bento_bird.jpg" width="1920" height="1080" alt="트리 불빛 앞에 매달린 금빛 유리새">
+                        <img class="bento-item" src="assets/s5_event03/bento_village.jpg" width="960" height="540" alt="눈 덮인 밤의 마을 그림">
+                    </div>
+                    <div class="bento-col">
+                        <img class="bento-item bento-tall" src="assets/s5_event03/tree.jpg" width="900" height="900" alt="눈밭에 서 있는 크리스마스트리 그림">
+                        <img class="bento-item bento-tall" src="assets/s5_event03/market04.jpg" width="1280" height="720" alt="상점 앞에 모인 사람들">
+                    </div>
+                </div>
+                <div class="bento-shade"></div>
+                <div class="bento-copy">
+                    <h2 class="section-title">작은 불빛 하나에서<br>시작하는 선물</h2>
+                    <p class="bento-text">편집팀이 선물을 고를 때 지키는 세 가지입니다.</p>
+                </div>
+            </div>
+            <ol class="story-list">
+                <li class="story-item">
+                    <span class="story-num">01</span>
+                    <div>
+                        <h3 class="story-item-title">불빛의 온도를 고릅니다</h3>
+                        <p class="story-item-text">노란 빛과 흰 빛의 차이를 직접 켜 보고 골랐습니다.</p>
+                    </div>
+                </li>
+                <li class="story-item">
+                    <span class="story-num">02</span>
+                    <div>
+                        <h3 class="story-item-title">오래 쓰는 장식만 남깁니다</h3>
+                        <p class="story-item-text">해마다 꺼내도 어울리는 색과 재질만 편집합니다.</p>
+                    </div>
+                </li>
+                <li class="story-item">
+                    <span class="story-num">03</span>
+                    <div>
+                        <h3 class="story-item-title">받는 사람을 떠올리며 포장합니다</h3>
+                        <p class="story-item-text">메시지 카드와 리본을 함께 담아 바로 건넬 수 있게 준비합니다.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p class="footer-logo">NOEL EDIT</p>
+        <p class="footer-text">예시 페이지입니다. 실제 상품과 정보가 아닙니다.</p>
+    </footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/s5_event03.js"></script>
+</html>

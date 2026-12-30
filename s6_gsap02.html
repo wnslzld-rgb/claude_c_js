@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrollTrigger 고급 예시</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/s6_gsap02.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="#top">ScrollTrigger</a>
+        <nav class="nav">
+            <a class="nav-link" href="#hscroll">가로 스크롤</a>
+            <a class="nav-link" href="#batch">배치 리빌</a>
+            <a class="nav-link" href="#stats">카운터</a>
+            <a class="nav-link" href="#zones">테마 전환</a>
+        </nav>
+    </header>
+
+    <main class="page" data-theme="dusk">
+        <!-- 0. 도입 -->
+        <section class="intro" id="top">
+            <p class="eyebrow">SCROLLTRIGGER ADVANCED</p>
+            <h1 class="intro-title">스크롤을 <span class="accent">읽는</span> 애니메이션</h1>
+            <p class="intro-text">아래 예시는 고정, 스크럽, 스냅, 배치, 구간 전환을 한 페이지에서 보여줍니다. 오른쪽 아래 막대에서 진행률과 방향, 속도를 확인하세요.</p>
+            <p class="scroll-hint">아래로 스크롤</p>
+        </section>
+
+        <!-- 1. 가로 스크롤: 세로 스크롤을 가로 이동으로 바꾸고 패널마다 스냅 -->
+        <section class="hscroll" id="hscroll">
+            <div class="hscroll-head">
+                <p class="eyebrow">PIN + SCRUB + SNAP</p>
+                <h2 class="section-title">가로 스크롤 갤러리</h2>
+            </div>
+            <div class="hscroll-track">
+                <article class="panel">
+                    <span class="panel-num">01</span>
+                    <h3 class="panel-title">고정(pin)</h3>
+                    <p class="panel-text">구간 동안 화면을 붙잡아 둡니다.</p>
+                </article>
+                <article class="panel">
+                    <span class="panel-num">02</span>
+                    <h3 class="panel-title">스크럽(scrub)</h3>
+                    <p class="panel-text">스크롤 양에 맞춰 이동 값을 정확히 따라갑니다.</p>
+                </article>
+                <article class="panel">
+                    <span class="panel-num">03</span>
+                    <h3 class="panel-title">스냅(snap)</h3>
+                    <p class="panel-text">멈출 때 가장 가까운 패널에 자동으로 맞춥니다.</p>
+                </article>
+                <article class="panel">
+                    <span class="panel-num">04</span>
+                    <h3 class="panel-title">동적 거리</h3>
+                    <p class="panel-text">end를 함수로 지정해 실제 너비만큼 스크롤합니다.</p>
+                </article>
+                <article class="panel">
+                    <span class="panel-num">05</span>
+                    <h3 class="panel-title">현재 패널 표시</h3>
+                    <p class="panel-text">onUpdate에서 진행률로 현재 패널을 골라 강조합니다.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. 배치 리빌: 여러 요소를 묶어 한 번에 등장 -->
+        <section class="batch" id="batch">
+            <div class="section-head">
+                <p class="eyebrow">BATCH</p>
+                <h2 class="section-title">묶음으로 나타나는 타일</h2>
+            </div>
+            <div class="tile-grid">
+                <div class="tile"><span class="tile-label">batch 01</span></div>
+                <div class="tile"><span class="tile-label">batch 02</span></div>
+                <div class="tile"><span class="tile-label">batch 03</span></div>
+                <div class="tile"><span class="tile-label">batch 04</span></div>
+                <div class="tile"><span class="tile-label">batch 05</span></div>
+                <div class="tile"><span class="tile-label">batch 06</span></div>
+            </div>
+        </section>
+
+        <!-- 3. 카운터와 토글 클래스 -->
+        <section class="stats" id="stats">
+            <div class="section-head">
+                <p class="eyebrow">COUNTER + TOGGLE CLASS</p>
+                <h2 class="section-title">숫자가 화면에 들어올 때</h2>
+            </div>
+            <div class="stat-list">
+                <div class="stat-box">
+                    <p class="stat-value" data-count="12840">0</p>
+                    <p class="stat-label">누적 방문</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-value" data-count="3670">0</p>
+                    <p class="stat-label">구독 작성</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-value" data-count="98">0</p>
+                    <p class="stat-label">만족도 (%)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 구간마다 테마가 바뀌고, 안쪽 요소는 패럴랙스로 움직임 -->
+        <section class="zones" id="zones">
+            <div class="zone zone-aurora" data-theme="aurora">
+                <div class="zone-copy">
+                    <p class="eyebrow">ZONE 01</p>
+                    <h2 class="section-title">오로라 구간</h2>
+                    <p class="zone-text">구간 중앙을 지나면 페이지 테마가 바뀝니다.</p>
+                </div>
+                <div class="zone-art">
+                    <span class="parallax-shape shape-a"></span>
+                    <span class="parallax-shape shape-b"></span>
+                </div>
+            </div>
+            <div class="zone zone-ember" data-theme="ember">
+                <div class="zone-copy">
+                    <p class="eyebrow">ZONE 02</p>
+                    <h2 class="section-title">불씨 구간</h2>
+                    <p class="zone-text">도형이 배경보다 느리거나 빠르게 움직이며 깊이감을 만듭니다.</p>
+                </div>
+                <div class="zone-art">
+                    <span class="parallax-shape shape-c"></span>
+                    <span class="parallax-shape shape-d"></span>
+                </div>
+            </div>
+            <div class="zone zone-dusk" data-theme="dusk">
+                <div class="zone-copy">
+                    <p class="eyebrow">ZONE 03</p>
+                    <h2 class="section-title">황혼 구간</h2>
+                    <p class="zone-text">처음 테마로 돌아오면 readout의 구간 이름도 함께 바뀝니다.</p>
+                </div>
+                <div class="zone-art">
+                    <span class="parallax-shape shape-e"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 진행률 표시줄: onUpdate에서 값을 갱신합니다 -->
+    <aside class="readout">
+        <div class="readout-track">
+            <span class="readout-bar"></span>
+        </div>
+        <div class="readout-info">
+            <span class="readout-percent">0%</span>
+            <span class="readout-dir">대기</span>
+            <span class="readout-velocity">0px/s</span>
+            <span class="readout-zone">황혼</span>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <p class="footer-text">ScrollTrigger 고급 예시 템플릿</p>
+    </footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/s6_gsap02.js"></script>
+</html>

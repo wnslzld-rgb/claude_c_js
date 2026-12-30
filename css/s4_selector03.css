@@ -1,0 +1,1207 @@
+/* s4_selector03 - 우리WON모바일 메인 페이지 클론 (슬라이드 배너 제외) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-top: 125px;
+    font-family: "Malgun Gothic", sans-serif;
+    color: #222222;
+    background-color: #ffffff;
+}
+
+img {
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+p,
+h2 {
+    margin: 0;
+}
+
+/* ===== Header ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 125px;
+    border-bottom: 1px solid #eeeeee;
+    background-color: #ffffff;
+}
+
+/* 검색 토글 패널 (헤더 바로 아래) */
+.search-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    width: 100%;
+    padding: 30px 0;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.search-panel.is-open {
+    display: flex;
+    justify-content: center;
+}
+
+.search-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    max-width: 1500px;
+    padding: 0 54px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    background-color: #f3f5f7;
+    border-radius: 8px;
+}
+
+.search-input {
+    flex: 1;
+    height: 100%;
+    padding: 0 0 0 20px;
+    border: none;
+    background-color: transparent;
+    font-size: 17px;
+    font-weight: 500;
+    font-family: inherit;
+    color: #343a40;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #6d747b;
+}
+
+.search-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+}
+
+.search-submit img {
+    width: 24px;
+    height: 24px;
+}
+
+/* 배경 딤 레이어 (50% 어둡게) */
+/* 인기 검색어 / 추천 검색어 */
+.keyword-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    width: 100%;
+}
+
+.keyword-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.keyword-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.keyword-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.keyword-date {
+    font-size: 13px;
+    color: #888888;
+}
+
+.keyword-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.keyword-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.keyword-rank {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #eef1fb;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1b2f8f;
+}
+
+.keyword-item:nth-child(-n+3) .keyword-rank {
+    background-color: #1b2f8f;
+    color: #ffffff;
+}
+
+.keyword-link {
+    font-size: 16px;
+    color: #222222;
+}
+
+.keyword-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.keyword-tag-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    font-size: 15px;
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.dim-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.dim-layer.is-open {
+    display: block;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1500px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.logo {
+    width: 200px;
+}
+
+.logo img {
+    width: 100%;
+}
+
+.gnb-list {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.gnb-link {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.gnb-item.is-active .gnb-link {
+    color: #111111;
+}
+
+.util {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.util-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+}
+
+.util-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.menu-btn {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.menu-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #333a40;
+}
+
+.login-btn {
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid #dddddd;
+    border-radius: 21px;
+    font-size: 14px;
+    color: #555555;
+}
+
+/* ===== Banner (Swiper 슬라이드) ===== */
+.banner-swiper {
+    position: relative;
+    width: 990px;
+    max-width: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    --swiper-navigation-size: 18px;
+    --swiper-navigation-color: #ffffff;
+}
+
+.banner-img {
+    width: 100%;
+}
+
+.banner-controls {
+    position: absolute;
+    left: 75px;
+    bottom: 50px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.banner-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 20px;
+    background-color: rgba(43, 52, 65, 0.75);
+}
+
+.banner-prev,
+.banner-next {
+    position: static;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.banner-prev::after,
+.banner-next::after {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.banner-pagination.swiper-pagination {
+    position: static;
+    width: auto;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.banner-pagination .swiper-pagination-current,
+.banner-pagination .swiper-pagination-total {
+    color: #ffffff;
+}
+
+.banner-pause {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(43, 52, 65, 0.75);
+}
+
+.banner-pause-icon {
+    display: flex;
+    gap: 4px;
+}
+
+.banner-pause-icon::before,
+.banner-pause-icon::after {
+    content: "";
+    width: 4px;
+    height: 14px;
+    background-color: #ffffff;
+}
+
+.banner-pause.is-paused .banner-pause-icon {
+    width: 0;
+    height: 0;
+    gap: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 12px solid #ffffff;
+}
+
+.banner-pause.is-paused .banner-pause-icon::before,
+.banner-pause.is-paused .banner-pause-icon::after {
+    display: none;
+}
+
+/* ===== Main ===== */
+.main {
+    display: grid;
+    grid-template-columns: 990px 480px;
+    column-gap: 30px;
+    align-items: start;
+    width: 100%;
+    max-width: 1500px;
+    margin: 50px auto 0;
+    padding-bottom: 60px;
+}
+
+.main-left {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    width: 990px;
+}
+
+.section-title {
+    margin-top: 80px;
+    font-size: 38px;
+    font-weight: 500;
+    color: #111111;
+}
+
+.section-highlight {
+    font-weight: 900;
+}
+
+.main-right {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: start;
+    position: sticky;
+    top: 155px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 480px;
+}
+
+/* Quick menu */
+.quick-menu {
+    padding: 30px 30px 20px;
+    border: 2px solid #dddddd;
+    border-radius: 40px;
+}
+
+.quick-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.quick-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 33.33%;
+    padding: 10px 0;
+}
+
+.quick-icon {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.quick-label {
+    font-size: 16px;
+    color: #333333;
+}
+
+/* Cards */
+.card-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    height: 223px;
+    padding: 28px 30px;
+    border: 1px solid #eeeeee;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-desc {
+    font-size: 15px;
+    color: #888888;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.card-icon {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* FAQ */
+.faq {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 10px;
+}
+
+.faq-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #fff3c4;
+}
+
+.faq-text {
+    flex: 1;
+    font-size: 16px;
+    color: #222222;
+}
+
+.faq-arrow {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin-right: 6px;
+    border-top: 2px solid #333333;
+    border-right: 2px solid #333333;
+    transform: rotate(45deg);
+}
+
+/* Floating AI chat */
+.ai-chat {
+    position: fixed;
+    right: 22px;
+    bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a4fd6, #1b2f8f);
+    box-shadow: 0 6px 16px rgba(27, 47, 143, 0.35);
+    color: #ffffff;
+}
+
+.ai-chat-main {
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.ai-chat-sub {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+/* Floating TOP button (브라우저 오른쪽 하단, AI 챗봇 버튼 위) */
+.top-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 138px;
+    z-index: 998;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+}
+
+/* Popup (TOP 버튼 클릭 시 표시) */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.popup.is-open {
+    display: flex;
+}
+
+.popup-dim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.popup-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.popup-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.popup-close {
+    font-size: 15px;
+    color: #2a6df4;
+}
+
+.popup-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 160px;
+    padding: 32px 24px;
+}
+
+.popup-text {
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    color: #555555;
+}
+
+.popup-start {
+    height: 60px;
+    margin: 0 24px 24px;
+    border-radius: 12px;
+    background-color: #6a3de8;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Plan list (배너 하단, 가로 990px = 배너와 동일) */
+.plan-box {
+    display: flex;
+    flex-direction: column;
+    width: 990px;
+    max-width: 100%;
+    margin-top: 40px;
+}
+
+.plan-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.plan-tab {
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #888888;
+    border-bottom: 2px solid transparent;
+}
+
+.plan-tab.is-active {
+    color: #111111;
+    border-bottom-color: #111111;
+}
+
+.plan-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    padding: 16px 40px;
+    border: 1px solid #eeeeee;
+    border-radius: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.plan-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.plan-item:last-child {
+    border-bottom: none;
+}
+
+.plan-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.plan-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.plan-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #333333;
+    background-color: #f1f1f1;
+}
+
+.badge-coupon {
+    color: #d6336c;
+    background-color: #ffe3ea;
+}
+
+.badge-mz {
+    color: #e8590c;
+    background-color: #fff4e6;
+}
+
+.badge-event {
+    color: #495057;
+    background-color: #e9ecef;
+}
+
+.badge-only {
+    color: #1864ab;
+    background-color: #e7f5ff;
+}
+
+.badge-recommend {
+    color: #2b8a3e;
+    background-color: #ebfbee;
+}
+
+.badge-member {
+    color: #d6336c;
+    background-color: #ffe3ea;
+}
+
+.badge-npay {
+    color: #0b7285;
+    background-color: #e3fafc;
+}
+
+.plan-sub {
+    font-size: 14px;
+    color: #555555;
+}
+
+.plan-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.plan-extra {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #ffffff;
+    background-color: #6a3de8;
+    vertical-align: middle;
+}
+
+.plan-meta {
+    font-size: 12px;
+    color: #888888;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.plan-price-label {
+    font-size: 16px;
+    color: #888888;
+}
+
+.plan-price-old {
+    font-size: 16px;
+    color: #aaaaaa;
+    text-decoration: line-through;
+}
+
+.plan-price-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #6a3de8;
+}
+
+.plan-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 56px;
+    margin-top: 24px;
+    border-radius: 28px;
+    background-color: #f3f5f7;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ===== Shared sections (main 아래 전체 영역) ===== */
+.section {
+    grid-column: 1;
+    padding-bottom: 80px;
+}
+
+.service-image {
+    width: 100%;
+}
+
+.block-title {
+    margin-bottom: 32px;
+    font-size: 32px;
+    font-weight: 500;
+    color: #111111;
+}
+
+.block-title strong {
+    font-weight: 900;
+}
+
+/* ===== Reviews ===== */
+.review-box {
+    display: flex;
+    gap: 24px;
+    padding: 32px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.review-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.review-plan {
+    font-size: 24px;
+    font-weight: 800;
+    color: #6a3de8;
+}
+
+.review-more {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 52px;
+    border-radius: 26px;
+    background-color: #6a3de8;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    height: 220px;
+    padding: 28px 32px;
+    border-radius: 24px;
+    background-color: #ececf5;
+}
+
+/* 후기 Swiper: 카드 레이아웃은 유지하고, 좌우 버튼과 페이지네이션 공간만 확보합니다. */
+.review-swiper {
+    flex: 1;
+    min-width: 0;
+    padding: 0 44px 44px;
+    --swiper-navigation-size: 22px;
+    --swiper-navigation-color: #888888;
+    --swiper-pagination-color: #6a3de8;
+    --swiper-pagination-bullet-inactive-color: #cccccc;
+}
+
+.review-prev,
+.review-next {
+    top: calc(50% - 22px);
+    margin: 0;
+}
+
+.review-swiper .swiper-pagination {
+    bottom: 12px;
+}
+
+.review-swiper .swiper-pagination-bullet-active {
+    width: 22px;
+    border-radius: 4px;
+}
+
+.review-thumbs {
+    font-size: 20px;
+}
+
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #444444;
+}
+
+.review-score {
+    font-weight: 700;
+    color: #e03131;
+}
+
+/* ===== News ===== */
+.news-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.news-head .block-title {
+    margin-bottom: 0;
+}
+
+.news-more {
+    font-size: 18px;
+    color: #666666;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+}
+
+.news-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 16px;
+}
+
+.news-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #f03e3e;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.news-link {
+    flex: 1;
+    color: #222222;
+}
+
+.news-date {
+    font-size: 16px;
+    color: #888888;
+}
+
+/* ===== Support ===== */
+/* 마지막 섹션의 하단 여백을 없애서 왼쪽 레이아웃 하단과 오른쪽 sticky 영역의 하단을 맞춥니다. */
+.support-section {
+    padding-bottom: 0;
+}
+
+.support-wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.support-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.support-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555555;
+}
+
+.support-call {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 480px;
+    padding: 32px;
+    border: 1px solid #eeeeee;
+    border-radius: 24px;
+}
+
+.support-time {
+    font-size: 15px;
+    font-weight: 700;
+    color: #3b82f6;
+}
+
+.support-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background-color: #f1f3f5;
+    font-size: 15px;
+    color: #333333;
+}
+
+.support-number strong {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.support-number.is-paid {
+    background-color: #e7f0ff;
+}
+
+.support-number.is-paid strong {
+    color: #2563eb;
+}
+
+.support-side {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+}
+
+.support-chat {
+    padding: 28px 32px;
+    border: 1px solid #eeeeee;
+    border-radius: 24px;
+}
+
+.support-menu-item a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 18px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.support-menu-item:last-child a {
+    border-bottom: none;
+}
+
+/* ===== Footer ===== */
+.footer {
+    width: 100%;
+    border-top: 1px solid #eeeeee;
+    background-color: #ffffff;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 990px;
+    max-width: 100%;
+    margin-left: max(0px, calc((100% - 1500px) / 2));
+    padding: 48px 0;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 160px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111111;
+}
+
+.footer-cs,
+.footer-tel,
+.footer-company,
+.footer-info {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555555;
+}
+
+.footer-tel-em {
+    color: #2563eb;
+}
+
+.footer-company {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.footer-divider {
+    display: inline-block;
+    width: 1px;
+    height: 10px;
+    margin: 0 8px;
+    background-color: #cccccc;
+    vertical-align: middle;
+}
+
+.footer-biz-link {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.family-site {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 200px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 22px;
+    background-color: #f1f3f5;
+    font-size: 14px;
+    color: #333333;
+}
+
+.family-plus {
+    font-size: 20px;
+}
+
+.footer-copy {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #999999;
+}

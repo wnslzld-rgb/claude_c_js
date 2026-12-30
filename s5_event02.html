@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스크롤 영상 후 레이아웃 예시 (event JS)</title>
+    <link rel="stylesheet" href="css/s5_event02.css">
+</head>
+<body>
+    <div class="scroll-space">
+        <div class="stage">
+            <video class="scene-video" src="assets/s5_event02/santa_sleigh.mp4" muted playsinline autoplay loop preload="auto"></video>
+        </div>
+    </div>
+
+    <header class="gnb">
+        <div class="gnb-inner">
+            <a class="gnb-logo" href="#">Apple 스타일</a>
+            <nav class="gnb-nav">
+                <ul class="gnb-list">
+                    <li class="gnb-item"><a class="gnb-link" href="#">Store</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">Mac</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">iPad</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">iPhone</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">Watch</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">AirPods</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">Vision</a></li>
+                    <li class="gnb-item"><a class="gnb-link" href="#">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site">
+        <section class="hero">
+            <p class="hero-logo">🎁</p>
+            <h1 class="hero-title">Last-minute gifts<br>they’ll love.</h1>
+            <p class="hero-desc">There’s still time to find something perfect this holiday.</p>
+            <a class="btn btn-primary" href="#">Shop gifts</a>
+        </section>
+
+        <section class="tile tile-iphone">
+            <h2 class="tile-title">iPhone</h2>
+            <p class="tile-desc">Meet the most powerful iPhone lineup ever.</p>
+            <div class="tile-buttons">
+                <a class="btn btn-primary" href="#">Learn more</a>
+                <a class="btn btn-outline" href="#">Shop iPhone</a>
+            </div>
+            <img class="tile-visual visual-iphone" src="assets/s5_event02/apple/hero_iphone.jpg" alt="iPhone 제품 이미지">
+        </section>
+
+        <section class="tile tile-airpods">
+            <h2 class="tile-title">AirPods Pro 3</h2>
+            <p class="tile-desc">The world’s best in-ear Active Noise Cancellation.</p>
+            <div class="tile-buttons">
+                <a class="btn btn-primary" href="#">Learn more</a>
+                <a class="btn btn-outline" href="#">Buy</a>
+            </div>
+            <img class="tile-visual visual-airpods" src="assets/s5_event02/apple/airpods.jpg" alt="AirPods Pro 3 제품 이미지">
+        </section>
+
+        <section class="tile-grid">
+            <article class="tile tile-half tile-light">
+                <h2 class="tile-title">iPad</h2>
+                <p class="tile-desc">Now with the speed of the A16 chip and double the starting storage.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                    <a class="btn btn-outline" href="#">Buy</a>
+                </div>
+                <img class="tile-visual visual-ipad" src="assets/s5_event02/apple/ipad.jpg" alt="iPad 제품 이미지">
+            </article>
+            <article class="tile tile-half tile-dark">
+                <h2 class="tile-title">Watch Series 12</h2>
+                <p class="tile-desc">The most accurate heart rate sensing in a wearable.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                    <a class="btn btn-outline btn-outline-dark" href="#">Buy</a>
+                </div>
+                <img class="tile-visual visual-watch" src="assets/s5_event02/apple/watch.jpg" alt="Apple Watch Series 12 제품 이미지">
+            </article>
+            <article class="tile tile-half tile-light">
+                <h2 class="tile-title">HomeView</h2>
+                <p class="tile-desc">Designed for life at home.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                    <a class="btn btn-outline" href="#">Buy</a>
+                </div>
+                <img class="tile-visual visual-homeview" src="assets/s5_event02/apple/homeview.jpg" alt="HomeView 제품 이미지">
+            </article>
+            <article class="tile tile-half tile-light">
+                <h2 class="tile-title">MacBook Neo</h2>
+                <p class="tile-desc">Amazing Mac. Surprising price.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                    <a class="btn btn-outline" href="#">Buy</a>
+                </div>
+                <img class="tile-visual visual-macbook" src="assets/s5_event02/apple/macbook.jpg" alt="MacBook Neo 제품 이미지">
+            </article>
+        </section>
+
+        <section class="tile-grid">
+            <article class="tile tile-half tile-light">
+                <h2 class="tile-title">Upgrade</h2>
+                <p class="tile-desc">Love it. Lease it. Upgrade it.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                </div>
+                <img class="tile-visual visual-upgrade" src="assets/s5_event02/apple/upgrade.jpg" alt="Upgrade 제품 이미지">
+            </article>
+            <article class="tile tile-half tile-light">
+                <h2 class="tile-title">Apple Card</h2>
+                <p class="tile-desc">Get up to 3% Daily Cash back with every purchase.</p>
+                <div class="tile-buttons">
+                    <a class="btn btn-primary" href="#">Learn more</a>
+                    <a class="btn btn-outline" href="#">Apply now</a>
+                </div>
+                <img class="tile-visual visual-card" src="assets/s5_event02/apple/card.jpg" alt="Apple Card 이미지">
+            </article>
+        </section>
+
+        <section class="entertainment">
+            <h2 class="entertainment-title">Endless entertainment.</h2>
+            <ul class="entertainment-list">
+                <li class="entertainment-item entertainment-tv">
+                    <p class="entertainment-label">TV</p>
+                    <p class="entertainment-name">Timberlake</p>
+                    <a class="btn btn-primary" href="#">Stream now</a>
+                </li>
+                <li class="entertainment-item entertainment-fitness">
+                    <p class="entertainment-label">Fitness+</p>
+                    <a class="btn btn-outline btn-outline-dark" href="#">Watch now</a>
+                </li>
+                <li class="entertainment-item entertainment-music">
+                    <p class="entertainment-label">Music</p>
+                    <a class="btn btn-outline btn-outline-dark" href="#">Listen now</a>
+                </li>
+                <li class="entertainment-item entertainment-arcade">
+                    <p class="entertainment-label">Arcade</p>
+                    <a class="btn btn-outline btn-outline-dark" href="#">Play now</a>
+                </li>
+            </ul>
+        </section>
+
+        <footer class="site-footer">
+            <p class="footer-note">Apple Card 및 기타 제품 정보는 실제 사이트와 다를 수 있는 참고용 예시입니다.</p>
+            <ul class="footer-links">
+                <li class="footer-link-item"><a class="footer-link" href="#">Store</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">Mac</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">iPad</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">iPhone</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">Watch</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">AirPods</a></li>
+                <li class="footer-link-item"><a class="footer-link" href="#">Support</a></li>
+            </ul>
+            <p class="footer-copy">Copyright © 2026 Example Inc. All rights reserved.</p>
+        </footer>
+    </main>
+</body>
+<script src="js/s5_event02.js"></script>
+</html>
